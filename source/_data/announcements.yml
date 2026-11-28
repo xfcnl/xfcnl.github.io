@@ -7,3 +7,11 @@
     博客现在有了独立公告页，重要更新会集中放在这里。
 
     公告也会和普通文章一起出现在 [RSS 订阅](/feed.xml) 中，方便及时查看。
+
+- id: 2
+  title: 评论区已恢复
+  date: 2026-11-29T00:29:00:00+10+00
+  content: |
+    目前评论区已恢复且切换为 `og:title` 关联
+
+    有问题可以在[Issues](https://github.com/xfcnl/xfcnl.github.io/issues/new?template=bug_report.yml) 反馈
