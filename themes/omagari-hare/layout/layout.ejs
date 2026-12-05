@@ -80,7 +80,7 @@
     <%- partial('_partial/sidebar') %>
   </div>
   <%- partial('_partial/footer') %>
-  <script>window.BA_CONFIG = { dynamicUrl: '<%= config.dynamic_url %>', sidebarCount: <%= config.dynamic_sidebar_count %> };</script>
+  <%- `<script>window.BA_CONFIG = { dynamicUrl: '${config.dynamic_url}', sidebarCount: ${config.dynamic_sidebar_count} };</script>` %>
   <script src="<%= url_for('/js/core.js') %>?v=<%= assetV %>"></script>
   <script src="<%= url_for('/js/pjax.js') %>?v=<%= assetV %>"></script>
   <%- partial('_partial/player') %>
