@@ -1,8 +1,157 @@
 /* ========================================
    Blue Archive Blog — Core JS
-   功能：动态fetch、移动端菜单、友链表单、侧边栏B站动态
+   功能：动态fetch、移动端菜单、友链表单、侧边栏B站动态、认证状态
    ======================================== */
 
+// ---- Auth 状态检查与渲染 ----
+(function () {
+  var API_BASE = window.XF_LOGIN_API || 'https://api.xfchannel.top';
+  var AUTH_STORAGE_KEY = 'xf_login_auth';
+  var AUTH_TTL = 5 * 60 * 1000; // 5 分钟缓存
+
+  function getStoredAuth() {
+    try {
+      var data = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY));
+      if (data && data.expires && Date.now() < data.expires) {
+        return data.user;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function setStoredAuth(user) {
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+        user: user,
+        expires: Date.now() + AUTH_TTL
+      }));
+    } catch (e) {}
+  }
+
+  function clearStoredAuth() {
+    try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (e) {}
+  }
+
+  function renderAuth(user) {
+    var desktopEl = document.getElementById('navAuthDesktop');
+    var mobileEl = document.getElementById('navAuthMobile');
+    if (!desktopEl && !mobileEl) return;
+
+    var html = '';
+    if (user) {
+      var avatar = user.avatar_url || user.avatarUrl || 'https://cdn.jsdelivr.net/gh/xfcnl/ba-assets@main/avatar/default.jpg';
+      var name = user.display_name || user.displayName || user.username || '用户';
+      html = '\
+        <div class="ba-auth-user" id="baAuthUser">\
+          <img src="' + avatar + '" alt="' + name + '" class="ba-auth-avatar" />\
+          <span class="ba-auth-name">' + name + '</span>\
+          <i class="fas fa-chevron-down ba-auth-chevron"></i>\
+          <div class="ba-auth-dropdown" id="baAuthDropdown">\
+            <a href="https://auth.xfchannel.top/" class="ba-auth-dropdown-item" target="_blank" rel="noopener"><i class="fas fa-user"></i> 个人主页</a>\
+            <a href="https://auth.xfchannel.top/settings" class="ba-auth-dropdown-item" target="_blank" rel="noopener"><i class="fas fa-cog"></i> 设置</a>\
+            <hr class="ba-auth-divider" />\
+            <button class="ba-auth-dropdown-item ba-auth-logout" id="baAuthLogout"><i class="fas fa-sign-out-alt"></i> 退出登录</button>\
+          </div>\
+        </div>';
+    } else {
+      html = '\
+        <div class="ba-auth-guest">\
+          <a href="https://auth.xfchannel.top/login" class="ba-auth-btn ba-auth-login" target="_blank" rel="noopener"><i class="fas fa-sign-in-alt"></i> 登录</a>\
+          <a href="https://auth.xfchannel.top/register" class="ba-auth-btn ba-auth-register" target="_blank" rel="noopener"><i class="fas fa-user-plus"></i> 注册</a>\
+        </div>';
+    }
+
+    if (desktopEl) desktopEl.innerHTML = html;
+    if (mobileEl) mobileEl.innerHTML = html;
+
+    // 显示元素
+    if (desktopEl) desktopEl.style.display = 'list-item';
+    if (mobileEl) mobileEl.style.display = 'list-item';
+
+    // 绑定下拉菜单事件
+    bindDropdownEvents();
+  }
+
+  function bindDropdownEvents() {
+    var userEl = document.getElementById('baAuthUser');
+    var dropdown = document.getElementById('baAuthDropdown');
+    var logoutBtn = document.getElementById('baAuthLogout');
+    if (!userEl || !dropdown) return;
+
+    var isOpen = false;
+    function openDropdown() {
+      dropdown.style.display = 'block';
+      requestAnimationFrame(function() { dropdown.style.opacity = '1'; dropdown.style.transform = 'translateY(0)'; });
+      isOpen = true;
+    }
+    function closeDropdown() {
+      dropdown.style.opacity = '0';
+      dropdown.style.transform = 'translateY(-10px)';
+      setTimeout(function() { dropdown.style.display = 'none'; }, 200);
+      isOpen = false;
+    }
+    function toggleDropdown() { isOpen ? closeDropdown() : openDropdown(); }
+
+    userEl.addEventListener('click', function(e) {
+      if (!e.target.closest('.ba-auth-dropdown')) toggleDropdown();
+    });
+
+    document.addEventListener('click', function(e) {
+      if (isOpen && !userEl.contains(e.target)) closeDropdown();
+    });
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function() {
+        clearStoredAuth();
+        // 调用登出 API
+        fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(function() {});
+        renderAuth(null);
+      });
+    }
+  }
+
+  async function checkAuth() {
+    // 先用缓存渲染
+    var cached = getStoredAuth();
+    if (cached) renderAuth(cached);
+
+    // 再请求 API 验证
+    try {
+      var res = await fetch(API_BASE + '/api/auth/me', {
+        credentials: 'include',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        var data = await res.json();
+        if (data.success && data.data && data.data.user) {
+          setStoredAuth(data.data.user);
+          renderAuth(data.data.user);
+        } else {
+          clearStoredAuth();
+          renderAuth(null);
+        }
+      } else {
+        clearStoredAuth();
+        renderAuth(null);
+      }
+    } catch (e) {
+      console.warn('[auth] 检查登录状态失败:', e);
+      if (!cached) renderAuth(null);
+    }
+  }
+
+  // 页面加载时检查
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkAuth);
+  } else {
+    checkAuth();
+  }
+
+  // 暴露给全局，供其他脚本调用刷新
+  window.xfLoginRefresh = checkAuth;
+})();
+
+// ---- 原有功能代码 ----
 (function () {
   // ---- Service Worker 注册（静态资源缓存） ----
   // if ("serviceWorker" in navigator) {

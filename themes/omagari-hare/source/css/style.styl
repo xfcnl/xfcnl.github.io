@@ -1077,3 +1077,164 @@ img
       font-size 0.8rem
       &:focus
         width 140px
+// ==================== Auth 样式 ====================
+.ba-nav-auth-desktop
+  display flex
+  align-items center
+  gap 0.5rem
+  margin-left 0.5rem
+
+.ba-auth-guest
+  display flex
+  align-items center
+  gap 0.4rem
+
+.ba-auth-btn
+  display inline-flex
+  align-items center
+  gap 0.35rem
+  padding 0.35rem 0.75rem
+  font-size 0.8rem
+  border-radius 6px
+  transition all 0.3s ease
+  white-space nowrap
+  color var(--ba-text-secondary) !important
+  &:hover
+    color var(--ba-primary-hover) !important
+    background var(--ba-glass-bg)
+
+.ba-auth-login
+  background var(--ba-glass-bg)
+
+.ba-auth-register
+  background var(--ba-primary)
+  color #384057 !important
+  &:hover
+    opacity 0.9
+    color #384057 !important
+
+.ba-auth-user
+  display flex
+  align-items center
+  gap 0.5rem
+  padding 0.2rem 0.5rem
+  background var(--ba-glass-bg)
+  border 1px solid var(--ba-glass-border)
+  border-radius 20px
+  cursor pointer
+  transition all 0.3s ease
+  &:hover
+    border-color var(--ba-primary)
+    background var(--ba-glass-bg-hover)
+
+.ba-auth-avatar
+  width 28px
+  height 28px
+  border-radius 50%
+  object-fit cover
+  border 1px solid var(--ba-glass-border)
+
+.ba-auth-name
+  font-size 0.85rem
+  color var(--ba-text)
+  max-width 100px
+  overflow hidden
+  text-overflow ellipsis
+  white-space nowrap
+
+.ba-auth-chevron
+  font-size 0.7rem
+  color var(--ba-text-muted)
+  transition transform 0.3s ease
+
+.ba-auth-user:hover .ba-auth-chevron
+  transform rotate(180deg)
+
+.ba-auth-dropdown
+  position absolute
+  top calc(100% + 8px)
+  right 0
+  min-width 180px
+  background var(--ba-glass-bg)
+  border 1px solid var(--ba-glass-border)
+  border-radius 8px
+  padding 0.4rem 0
+  opacity 0
+  transform translateY(-10px)
+  pointer-events none
+  display none
+  z-index 1001
+  box-shadow 0 8px 24px rgba(0,0,0,0.3)
+
+.ba-auth-dropdown-item
+  display flex
+  align-items center
+  gap 0.5rem
+  width 100%
+  padding 0.5rem 1rem
+  font-size 0.85rem
+  color var(--ba-text-secondary) !important
+  background none
+  border none
+  text-align left
+  cursor pointer
+  transition all 0.2s ease
+  &:hover
+    color var(--ba-primary-hover) !important
+    background var(--ba-glass-bg-hover)
+
+.ba-auth-divider
+  margin 0.4rem 0
+  border none
+  border-top 1px solid var(--ba-glass-border)
+
+.ba-auth-logout
+  color var(--ba-text-secondary) !important
+  &:hover
+    color #f44336 !important
+
+// Mobile drawer 内的 auth 样式
+.ba-nav-auth-mobile
+  display flex
+  flex-direction column
+  gap 0.5rem
+  padding 0.5rem 0
+
+.ba-nav-auth-mobile .ba-auth-guest
+  flex-direction column
+  width 100%
+
+.ba-nav-auth-mobile .ba-auth-btn
+  width 100%
+  justify-content center
+
+.ba-nav-auth-mobile .ba-auth-user
+  width 100%
+  justify-content flex-start
+  padding 0.75rem 1rem
+  border-radius 8px
+
+.ba-nav-auth-mobile .ba-auth-dropdown
+  position static
+  opacity 1
+  transform none
+  pointer-events auto
+  display none
+  background var(--ba-glass-bg)
+  border 1px solid var(--ba-glass-border)
+  border-radius 8px
+  margin-top 0.5rem
+  padding 0.4rem 0
+  box-shadow none
+
+.ba-nav-auth-mobile .ba-auth-dropdown.show
+  display block
+
+.ba-nav-auth-mobile .ba-auth-chevron
+  margin-left auto
+
+@media (max-width: 768px)
+  .ba-nav-auth-mobile
+    margin-top auto
+    padding-top 1rem
+    border-top 1px solid var(--ba-glass-border)

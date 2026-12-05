@@ -29,6 +29,10 @@
       </li>
       <li><a href="<%= url_for('/announcements/') %>" class="ba-nav-link">公告</a></li>
       <li><a href="<%= url_for('/about/') %>" class="ba-nav-link">关于</a></li>
+      <!-- Auth section - Desktop -->
+      <li class="ba-nav-auth-desktop" id="navAuthDesktop" style="display: none;"></li>
+      <!-- Auth section - Mobile (inside drawer, at bottom) -->
+      <li class="ba-nav-auth-mobile" id="navAuthMobile" style="display: none;"></li>
     </ul>
     <button
       class="ba-nav-toggle"
@@ -42,3 +46,7 @@
     </button>
   </div>
 </nav>
+<script>
+  // Auth API base URL
+  window.XF_LOGIN_API = 'https://api.xfchannel.top';
+</script>
