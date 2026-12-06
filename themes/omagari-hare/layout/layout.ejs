@@ -50,34 +50,36 @@
 </head>
 <body class="<%= page.layout === 'post' ? 'ba-post-page' : '' %>">
   <%- partial('_partial/header') %>
-  <% if (page.layout === 'post') { %>
-  <div class="hero-banner hero-post">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <h1 class="hero-title hero-post-title"><%= page.title %></h1>
-    </div>
-  </div>
-  <% } else { %>
-  <div class="hero-banner<%= is_home() ? '' : ' hero-half' %>">
-    <div class="hero-bg" style="--hero-bg: url('<%= config.hero_image %>'); --hero-bg-mobile: url('<%= config.hero_image_mobile %>')"></div>
-    <div class="hero-content">
-      <h1 class="hero-title typewriter"><%= config.hero_text %></h1>
-      <p class="hero-subtitle">Teacher of Kivotos</p>
-    </div>
-  </div>
-  <% } %>
-  <div class="page-with-sidebar">
-    <main class="page-main" role="main">
-      <div class="markdown-body">
-        <%- body %>
+  <div id="pjax-container">
+    <% if (page.layout === 'post') { %>
+    <div class="hero-banner hero-post">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1 class="hero-title hero-post-title"><%= page.title %></h1>
       </div>
-      <% if (page.layout === 'post') { %>
-      <div class="post-extras">
-        <%- partial('_partial/post-footer') %>
+    </div>
+    <% } else { %>
+    <div class="hero-banner<%= is_home() ? '' : ' hero-half' %>">
+      <div class="hero-bg" style="--hero-bg: url('<%= config.hero_image %>'); --hero-bg-mobile: url('<%= config.hero_image_mobile %>')"></div>
+      <div class="hero-content">
+        <h1 class="hero-title typewriter"><%= config.hero_text %></h1>
+        <p class="hero-subtitle">Teacher of Kivotos</p>
       </div>
-      <% } %>
-    </main>
-    <%- partial('_partial/sidebar') %>
+    </div>
+    <% } %>
+    <div class="page-with-sidebar">
+      <main class="page-main" role="main">
+        <div class="markdown-body">
+          <%- body %>
+        </div>
+        <% if (page.layout === 'post') { %>
+        <div class="post-extras">
+          <%- partial('_partial/post-footer') %>
+        </div>
+        <% } %>
+      </main>
+      <%- partial('_partial/sidebar') %>
+    </div>
   </div>
   <%- partial('_partial/footer') %>
   <%- `<script>window.BA_CONFIG = { dynamicUrl: '${config.dynamic_url}', sidebarCount: ${config.dynamic_sidebar_count} };</script>` %>

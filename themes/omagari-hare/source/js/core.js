@@ -183,9 +183,10 @@
   //   });
   // }
 
-  // ---- Hero 标题终端打字效果 ----
-  var typewriterEl = document.querySelector(".hero-title.typewriter");
-  if (typewriterEl) {
+  // ---- Hero 标题终端打字效果（供 PJAX 重新调用）----
+  window.initTypewriter = function () {
+    var typewriterEl = document.querySelector('.hero-title.typewriter');
+    if (!typewriterEl) return;
     var fullText = typewriterEl.textContent.trim();
     var typeSpeed = 180;
     var deleteSpeed = 90;
@@ -212,9 +213,12 @@
       }
     }
 
-    typewriterEl.textContent = "";
+    typewriterEl.textContent = '';
     setTimeout(typeTick, 400);
-  }
+  };
+
+  // 首次加载
+  window.initTypewriter();
 
   // ---- Nav Toggle (移动端汉堡菜单) ----
   var navToggle = document.getElementById("navToggle");
@@ -245,28 +249,26 @@
     });
   }
 
-  // ---- 侧边栏 B站动态 加载（URL 与条数均由 _config.yml 注入的 BA_CONFIG 管理）----
-  // 先按 UTF-8 解析（当前 JSON 为 UTF-8）；若出现替换符则回退 GBK
-  function decodeDynamicJson(buf) {
-    var text = new TextDecoder("utf-8").decode(buf);
-    if (text.indexOf("\ufffd") !== -1) {
-      text = new TextDecoder("gbk").decode(buf);
-    }
-    return JSON.parse(text);
-  }
+  // ---- 侧边栏 B站动态 加载（供 PJAX 重新调用）----
+  window.initSidebarDynamics = function () {
+    var sidebarDyn = document.getElementById('sidebarDynamics');
+    var dynamicUrl = window.BA_CONFIG && window.BA_CONFIG.dynamicUrl;
+    var sidebarCount = (window.BA_CONFIG && window.BA_CONFIG.sidebarCount) || 2;
+    if (!sidebarDyn || !dynamicUrl) return;
 
-  var sidebarDyn = document.getElementById("sidebarDynamics");
-  var dynamicUrl = window.BA_CONFIG && window.BA_CONFIG.dynamicUrl;
-  var sidebarCount = (window.BA_CONFIG && window.BA_CONFIG.sidebarCount) || 2;
-  if (sidebarDyn && dynamicUrl) {
+    function decodeDynamicJson(buf) {
+      var text = new TextDecoder('utf-8').decode(buf);
+      if (text.indexOf('\ufffd') !== -1) {
+        text = new TextDecoder('gbk').decode(buf);
+      }
+      return JSON.parse(text);
+    }
+
+    sidebarDyn.innerHTML = '<p class="ba-text-muted">加载中...</p>';
     var dynAbort = new AbortController();
-    var dynTimer = setTimeout(function () {
-      dynAbort.abort();
-    }, 8000);
+    var dynTimer = setTimeout(function () { dynAbort.abort(); }, 8000);
     fetch(dynamicUrl, { signal: dynAbort.signal })
-      .then(function (r) {
-        return r.arrayBuffer();
-      })
+      .then(function (r) { return r.arrayBuffer(); })
       .then(function (buf) {
         clearTimeout(dynTimer);
         var data = decodeDynamicJson(buf);
@@ -274,56 +276,34 @@
           sidebarDyn.innerHTML = '<p class="ba-text-muted">暂无动态~</p>';
           return;
         }
-        // 侧边栏只取最新 N 条（条数来自 config）
-        var html = "";
+        var html = '';
         var items = data.dynamics.slice(0, sidebarCount);
         items.forEach(function (d) {
-          var typeClass =
-            d.type === "置顶"
-              ? "ba-dyn-pin"
-              : d.type === "视频"
-                ? "ba-dyn-video"
-                : d.type === "转发"
-                  ? "ba-dyn-repost"
-                  : "ba-dyn-normal";
-          html +=
-            '<div class="sidebar-dyn-pill" style="' +
-            "padding:.5rem .75rem;margin-bottom:.5rem;border-radius:6px;" +
-            "background:var(--ba-glass-bg);font-size:.78rem;line-height:1.4;" +
-            'border-left:3px solid var(--ba-primary)">' +
-            '<span class="' +
-            typeClass +
-            '" style="font-size:.65rem;display:inline-block;margin-bottom:.2rem">' +
-            d.type +
-            "</span>" +
-            '<p style="color:var(--ba-text-secondary);word-break:break-all">' +
-            d.content +
-            "</p>" +
-            '<span style="font-size:.7rem;color:var(--ba-text-muted)">' +
-            d.time +
-            "</span>" +
-            "</div>";
+          var typeClass = d.type === '置顶' ? 'ba-dyn-pin' : d.type === '视频' ? 'ba-dyn-video' : d.type === '转发' ? 'ba-dyn-repost' : 'ba-dyn-normal';
+          html += '<div class="sidebar-dyn-pill" style="padding:.5rem .75rem;margin-bottom:.5rem;border-radius:6px;background:var(--ba-glass-bg);font-size:.78rem;line-height:1.4;border-left:3px solid var(--ba-primary)">' + '<span class="' + typeClass + '" style="font-size:.65rem;display:inline-block;margin-bottom:.2rem">' + d.type + '</span>' + '<p style="color:var(--ba-text-secondary);word-break:break-all">' + d.content + '</p>' + '<span style="font-size:.7rem;color:var(--ba-text-muted)">' + d.time + '</span>' + '</div>';
         });
         sidebarDyn.innerHTML = html;
       })
       .catch(function (err) {
-        console.error("[dynamics] 侧边栏动态加载失败：", err);
+        console.error('[dynamics] 侧边栏动态加载失败：', err);
         sidebarDyn.innerHTML = '<p class="ba-text-muted">加载失败</p>';
       });
-  }
+  };
 
-  // ---- 文章页 Hero 随机背景（从 assets.raw.xfchannel.top img/{pc|mb} 随机选一张，刷新即换） ----
-  (function () {
-    var heroBg = document.querySelector(".hero-post .hero-bg");
+  // 首次加载
+  window.initSidebarDynamics();
+
+  // ---- 文章页 Hero 随机背景（供 PJAX 重新调用）----
+  window.initHeroPostBg = function () {
+    var heroBg = document.querySelector('.hero-post .hero-bg');
     if (!heroBg) return;
 
-    var isMobile = window.matchMedia("(max-width: 768px)").matches;
-    var folder = isMobile ? "mb" : "pc";
-    var apiUrl =
-      "https://api.github.com/repos/xfcnl/ba-assets/contents/img/" + folder;
-    var rawBase = "https://assets.raw.xfchannel.top/img/" + folder + "/";
-    var cacheKey = "ba-assets-" + folder + "-list";
-    var ttl = 6 * 60 * 60 * 1000; // 缓存 6 小时，避免频繁调 GitHub API
+    var isMobile = window.matchMedia('(max-width: 768px)').matches;
+    var folder = isMobile ? 'mb' : 'pc';
+    var apiUrl = 'https://api.github.com/repos/xfcnl/ba-assets/contents/img/' + folder;
+    var rawBase = 'https://assets.raw.xfchannel.top/img/' + folder + '/';
+    var cacheKey = 'ba-assets-' + folder + '-list';
+    var ttl = 6 * 60 * 60 * 1000;
 
     function applyBg(names) {
       if (!names || !names.length) return;
@@ -334,42 +314,28 @@
 
     try {
       var cached = JSON.parse(localStorage.getItem(cacheKey));
-      if (
-        cached &&
-        cached.time &&
-        Date.now() - cached.time < ttl &&
-        cached.names &&
-        cached.names.length
-      ) {
+      if (cached && cached.time && Date.now() - cached.time < ttl && cached.names && cached.names.length) {
         applyBg(cached.names);
         return;
       }
     } catch (e) {}
 
     fetch(apiUrl)
-      .then(function (r) {
-        return r.json();
-      })
+      .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!Array.isArray(data)) return;
-        var names = data
-          .filter(function (f) {
-            return f.type === "file";
-          })
-          .map(function (f) {
-            return f.name;
-          });
+        var names = data.filter(function (f) { return f.type === 'file'; }).map(function (f) { return f.name; });
         if (!names.length) return;
-        try {
-          localStorage.setItem(
-            cacheKey,
-            JSON.stringify({ time: Date.now(), names: names }),
-          );
-        } catch (e) {}
+        try { localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), names: names })); } catch (e) {}
         applyBg(names);
       })
       .catch(function () {});
-  })();
+  };
+
+  // 首次加载（仅文章页）
+  if (document.body.classList.contains('ba-post-page')) {
+    window.initHeroPostBg();
+  }
 
   // ---- 返回顶部 ----
   (function () {
@@ -413,6 +379,119 @@
   document.querySelectorAll(".fa-bilibili").forEach(function (el) {
     el.style.color = "var(--ba-primary)";
   });
+
+  // ---- 暴露搜索初始化供 PJAX 调用 ----
+  window.initSearch = function () {
+    var searchInput = document.getElementById('searchInput');
+    var searchResults = document.getElementById('searchResults');
+    var searchBtn = document.querySelector('.search-btn');
+    if (!searchInput || !searchResults || !searchBtn) return;
+    // 防止重复绑定
+    if (searchBtn.dataset.pjaxBound) return;
+    searchBtn.dataset.pjaxBound = 'true';
+
+    var searchIndex = null;
+
+    function loadSearchIndex(cb) {
+      if (searchIndex) {
+        cb(searchIndex);
+        return;
+      }
+      fetch('/search.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          searchIndex = data.posts || [];
+          cb(searchIndex);
+        })
+        .catch(function () {
+          searchResults.innerHTML = '<p class="ba-text-muted">搜索数据加载失败~</p>';
+        });
+    }
+
+    function stripHtml(html) {
+      var div = document.createElement('div');
+      div.innerHTML = html || '';
+      return (div.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function doSearch() {
+      var rawKeyword = searchInput.value.trim();
+      var keyword = rawKeyword.toLowerCase();
+      try {
+        var newUrl = window.location.pathname + (rawKeyword ? '?q=' + encodeURIComponent(rawKeyword) : '');
+        if (window.location.search !== (rawKeyword ? '?q=' + encodeURIComponent(rawKeyword) : '')) {
+          history.replaceState(null, '', newUrl);
+        }
+      } catch (e) {}
+      if (!keyword) {
+        searchResults.innerHTML = '<p class="ba-text-muted">请先输入关键词讷~</p>';
+        return;
+      }
+      loadSearchIndex(function (posts) {
+        posts.forEach(function (p) { if (!p._text) p._text = stripHtml(p.content); });
+        var hits = [];
+        posts.forEach(function (p) {
+          var titleHit = p.title && p.title.toLowerCase().indexOf(keyword) !== -1;
+          var contentHit = p._text && p._text.toLowerCase().indexOf(keyword) !== -1;
+          if (titleHit || contentHit) hits.push({ post: p, titleHit: titleHit });
+        });
+        hits.sort(function (a, b) { return a.titleHit !== b.titleHit ? (a.titleHit ? -1 : 1) : 0; });
+        if (!hits.length) {
+          searchResults.innerHTML = '<p class="ba-text-muted">没有找到包含「' + escapeHtml(keyword) + '」的文章~</p>';
+          return;
+        }
+        searchResults.innerHTML = '<p class="ba-search-count">共找到 ' + hits.length + ' 篇文章</p>';
+        var list = document.createElement('div');
+        hits.forEach(function (h) {
+          var item = document.createElement('div');
+          item.className = 'ba-search-item';
+          var header = document.createElement('div');
+          header.className = 'ba-search-item-head';
+          var a = document.createElement('a');
+          a.className = 'ba-search-title';
+          a.href = h.post.url;
+          a.textContent = h.post.title || '无标题';
+          var type = document.createElement('span');
+          type.className = 'ba-search-type';
+          type.textContent = h.post.type || '';
+          header.appendChild(a);
+          header.appendChild(type);
+          item.appendChild(header);
+          var meta = document.createElement('div');
+          meta.className = 'ba-search-meta';
+          meta.textContent = h.post.date || '';
+          item.appendChild(meta);
+          var text = h.post._text;
+          var idx = text.toLowerCase().indexOf(keyword);
+          var start = Math.max(0, idx - 20);
+          var end = Math.min(text.length, idx + keyword.length + 40);
+          var snippet = (start > 0 ? '...' : '') + text.slice(start, end) + (end < text.length ? '...' : '');
+          var snip = document.createElement('div');
+          snip.className = 'ba-search-snippet';
+          snip.textContent = snippet;
+          item.appendChild(snip);
+          list.appendChild(item);
+        });
+        searchResults.appendChild(list);
+      });
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(); });
+
+    var urlParam = new URLSearchParams(window.location.search).get('q');
+    if (urlParam) {
+      searchInput.value = urlParam;
+      doSearch();
+    }
+  };
 
   // ---- 站内搜索 (search.json 全文检索) ----
   var searchInput = document.getElementById("searchInput");
@@ -566,4 +645,20 @@
         link.style.background = "var(--ba-glass-bg)";
       }
     });
+
+  // ---- 暴露文章页功能初始化供 PJAX 调用 ----
+  window.initPostFeatures = function () {
+    // 代码高亮
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(function (block) {
+        hljs.highlightElement(block);
+      });
+    }
+    // 图片灯箱等其他文章页功能可在此扩展
+  };
+
+  // 首次加载时初始化文章页功能
+  if (document.body.classList.contains('ba-post-page')) {
+    window.initPostFeatures();
+  }
 })();
