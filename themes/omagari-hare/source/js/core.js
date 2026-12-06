@@ -42,15 +42,15 @@
       var avatar = user.avatar_url || user.avatarUrl || 'https://cdn.jsdelivr.net/gh/xfcnl/ba-assets@main/avatar/default.jpg';
       var name = user.display_name || user.displayName || user.username || '用户';
       html = '\
-        <div class="ba-auth-user" id="baAuthUser">\
+        <div class="ba-auth-user" data-auth-user>\
           <img src="' + avatar + '" alt="' + name + '" class="ba-auth-avatar" />\
           <span class="ba-auth-name">' + name + '</span>\
           <i class="fas fa-chevron-down ba-auth-chevron"></i>\
-          <div class="ba-auth-dropdown" id="baAuthDropdown">\
+          <div class="ba-auth-dropdown" data-auth-dropdown>\
             <a href="https://auth.xfchannel.top/" class="ba-auth-dropdown-item" target="_blank" rel="noopener"><i class="fas fa-user"></i> 个人主页</a>\
             <a href="https://auth.xfchannel.top/settings" class="ba-auth-dropdown-item" target="_blank" rel="noopener"><i class="fas fa-cog"></i> 设置</a>\
             <hr class="ba-auth-divider" />\
-            <button class="ba-auth-dropdown-item ba-auth-logout" id="baAuthLogout"><i class="fas fa-sign-out-alt"></i> 退出登录</button>\
+            <button class="ba-auth-dropdown-item ba-auth-logout" data-auth-logout><i class="fas fa-sign-out-alt"></i> 退出登录</button>\
           </div>\
         </div>';
     } else {
@@ -68,37 +68,60 @@
     if (desktopEl) desktopEl.style.display = 'list-item';
     if (mobileEl) mobileEl.style.display = 'list-item';
 
-    // 绑定下拉菜单事件
-    bindDropdownEvents();
+    // 绑定下拉菜单事件（桌面端和移动端各自绑定）
+    bindDropdownEvents(desktopEl, true);   // 桌面端：absolute 定位 + 动画
+    bindDropdownEvents(mobileEl, false);   // 移动端：static 定位 + .show class
   }
 
-  function bindDropdownEvents() {
-    var userEl = document.getElementById('baAuthUser');
-    var dropdown = document.getElementById('baAuthDropdown');
-    var logoutBtn = document.getElementById('baAuthLogout');
+  function bindDropdownEvents(container, isDesktop) {
+    if (!container) return;
+    var userEl = container.querySelector('[data-auth-user]');
+    var dropdown = container.querySelector('[data-auth-dropdown]');
+    var logoutBtn = container.querySelector('[data-auth-logout]');
     if (!userEl || !dropdown) return;
 
     var isOpen = false;
-    function openDropdown() {
-      dropdown.style.display = 'block';
-      requestAnimationFrame(function() { dropdown.style.opacity = '1'; dropdown.style.transform = 'translateY(0)'; });
-      isOpen = true;
-    }
-    function closeDropdown() {
-      dropdown.style.opacity = '0';
-      dropdown.style.transform = 'translateY(-10px)';
-      setTimeout(function() { dropdown.style.display = 'none'; }, 200);
-      isOpen = false;
-    }
-    function toggleDropdown() { isOpen ? closeDropdown() : openDropdown(); }
 
-    userEl.addEventListener('click', function(e) {
-      if (!e.target.closest('.ba-auth-dropdown')) toggleDropdown();
-    });
+    if (isDesktop) {
+      // 桌面端：absolute 定位 + opacity/transform 动画
+      function openDropdown() {
+        dropdown.style.display = 'block';
+        requestAnimationFrame(function() {
+          dropdown.style.opacity = '1';
+          dropdown.style.transform = 'translateY(0)';
+        });
+        isOpen = true;
+      }
+      function closeDropdown() {
+        dropdown.style.opacity = '0';
+        dropdown.style.transform = 'translateY(-10px)';
+        setTimeout(function() { dropdown.style.display = 'none'; }, 200);
+        isOpen = false;
+      }
+      function toggleDropdown() { isOpen ? closeDropdown() : openDropdown(); }
 
-    document.addEventListener('click', function(e) {
-      if (isOpen && !userEl.contains(e.target)) closeDropdown();
-    });
+      userEl.addEventListener('click', function(e) {
+        if (!e.target.closest('.ba-auth-dropdown')) toggleDropdown();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (isOpen && !userEl.contains(e.target)) closeDropdown();
+      });
+    } else {
+      // 移动端：static 定位 + .show class 切换
+      function toggleDropdown() {
+        isOpen = !isOpen;
+        dropdown.classList.toggle('show', isOpen);
+        var chevron = userEl.querySelector('.ba-auth-chevron');
+        if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+      }
+
+      userEl.addEventListener('click', function(e) {
+        if (!e.target.closest('.ba-auth-dropdown')) toggleDropdown();
+      });
+
+      // 移动端不需要点击外部关闭，因为下拉菜单在抽屉内部
+    }
 
     if (logoutBtn) {
       logoutBtn.addEventListener('click', function() {
