@@ -64,9 +64,9 @@
     if (desktopEl) desktopEl.innerHTML = html;
     if (mobileEl) mobileEl.innerHTML = html;
 
-    // 显示元素
-    if (desktopEl) desktopEl.style.display = 'list-item';
-    if (mobileEl) mobileEl.style.display = 'list-item';
+    // 不设置 inline display，交由 CSS 媒体查询控制：
+    // - .ba-nav-auth-desktop 桌面端显示，移动端隐藏
+    // - .ba-nav-auth-mobile 默认隐藏，仅在 .ba-nav-links.show 时显示
 
     // 绑定下拉菜单事件（桌面端和移动端各自绑定）
     bindDropdownEvents(desktopEl, true);   // 桌面端：absolute 定位 + 动画
