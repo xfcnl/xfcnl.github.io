@@ -221,6 +221,18 @@
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     giscusContainer.appendChild(script);
+
+    // 监听 iframe 加载完成后移除内联 height，允许 CSS 控制自适应高度
+    var observer = new MutationObserver(function () {
+      var iframe = giscusContainer.querySelector('.giscus-frame');
+      if (iframe && iframe.style.height) {
+        iframe.style.height = ''; // 清除内联 height，由 min-height + 内容撑开
+        observer.disconnect();
+      }
+    });
+    observer.observe(giscusContainer, { childList: true, subtree: true });
+    // 5 秒后自动断开，防止内存泄漏
+    setTimeout(function () { observer.disconnect(); }, 5000);
   }
 
   function updateNavActive() {
