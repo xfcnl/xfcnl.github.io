@@ -1193,9 +1193,9 @@ img
   &:hover
     color #f44336 !important
 
-// Mobile drawer 内的 auth 样式
+// Mobile drawer 内的 auth 样式 (默认隐藏，仅在移动端抽屉显示)
 .ba-nav-auth-mobile
-  display flex
+  display none
   flex-direction column
   gap 0.5rem
   padding 0.5rem 0
@@ -1234,7 +1234,8 @@ img
   margin-left auto
 
 @media (max-width: 768px)
-  .ba-nav-auth-mobile
+  .ba-nav-links.show .ba-nav-auth-mobile
+    display flex
     margin-top auto
     padding-top 1rem
     border-top 1px solid var(--ba-glass-border)
