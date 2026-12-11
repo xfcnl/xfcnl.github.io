@@ -9,8 +9,8 @@
   desc: 人生是開發，不是預設
 
 - name: ccw_china的博客
-  url: https://ccwchina.gt.tc
-  avatar: https://ccwchina.gt.tc/image.png
+  url: https://ccwchina.pages.dev
+  avatar: https://ccwchina.pages.dev/image.png
   desc: 爱编程的初中生，热爱生活，热爱编程
 
 - name: GitHub加速下载代理
@@ -60,7 +60,7 @@
   desc: 逐光而上
 
 - name: NNNullptr/南
-  url: https://www.xnmoe.com/
+  url: https://www.xnmoe.com
   avatar: https://www.xnmoe.com/assets/images/pfp.png
   desc: 古早风个人网站
 
@@ -95,7 +95,7 @@
   desc: 分享技术、生活与思考
 
 - name: 无大人生
-  url: https://blog.wudarensheng.top/
+  url: https://blog.wudarensheng.top
   avatar: https://q2.qlogo.cn/headimg_dl?dst_uin=3574552394&spec=0
   desc: 远赴人间惊鸿宴，一睹人间盛世颜。
 
@@ -138,3 +138,8 @@
   url: https://tinky.eu.cc
   avatar: https://avatars.githubusercontent.com/u/260002524
   desc: 一个人的自留地
+
+- name: Kukie 的个人笔记
+  url: https://www.kukie.cn
+  avatar: https://q2.qlogo.cn/headimg_dl?dst_uin=1830998274&spec=0
+  desc: 记录个人随笔与技术实践
