@@ -32,6 +32,8 @@
     try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (e) {}
   }
 
+  var checkVersion = 0;
+  var outsideClick;
   function renderAuth(user) {
     var desktopEl = document.getElementById('navAuthDesktop');
     var mobileEl = document.getElementById('navAuthMobile');
@@ -61,6 +63,10 @@
         </div>';
     }
 
+    if (outsideClick) {
+      document.removeEventListener('click', outsideClick);
+      outsideClick = null;
+    }
     if (desktopEl) desktopEl.innerHTML = html;
     if (mobileEl) mobileEl.innerHTML = html;
 
@@ -104,9 +110,10 @@
         if (!e.target.closest('.ba-auth-dropdown')) toggleDropdown();
       });
 
-      document.addEventListener('click', function(e) {
+      outsideClick = function(e) {
         if (isOpen && !userEl.contains(e.target)) closeDropdown();
-      });
+      };
+      document.addEventListener('click', outsideClick);
     } else {
       // 移动端：static 定位 + .show class 切换
       function toggleDropdown() {
@@ -125,6 +132,7 @@
 
     if (logoutBtn) {
       logoutBtn.addEventListener('click', function() {
+        ++checkVersion;
         clearStoredAuth();
         // 调用登出 API
         fetch(API_BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(function() {});
@@ -134,6 +142,7 @@
   }
 
   async function checkAuth() {
+    var version = ++checkVersion;
     // 先用缓存渲染
     var cached = getStoredAuth();
     if (cached) renderAuth(cached);
@@ -142,10 +151,13 @@
     try {
       var res = await fetch(API_BASE + '/api/auth/me', {
         credentials: 'include',
+        cache: 'no-store',
         headers: { 'Accept': 'application/json' }
       });
+      if (version !== checkVersion) return;
       if (res.ok) {
         var data = await res.json();
+        if (version !== checkVersion) return;
         if (data.success && data.data && data.data.user) {
           setStoredAuth(data.data.user);
           renderAuth(data.data.user);
@@ -153,11 +165,14 @@
           clearStoredAuth();
           renderAuth(null);
         }
-      } else {
+      } else if (res.status === 401) {
         clearStoredAuth();
         renderAuth(null);
+      } else {
+        throw new Error('HTTP ' + res.status);
       }
     } catch (e) {
+      if (version !== checkVersion) return;
       console.warn('[auth] 检查登录状态失败:', e);
       if (!cached) renderAuth(null);
     }
@@ -169,6 +184,19 @@
   } else {
     checkAuth();
   }
+
+  // 登录页在新标签页打开，返回主站时合并可见性、焦点及历史恢复事件。
+  var refreshTimer;
+  function refreshOnReturn() {
+    if (document.hidden) return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(checkAuth, 100);
+  }
+  document.addEventListener('visibilitychange', refreshOnReturn);
+  window.addEventListener('focus', refreshOnReturn);
+  window.addEventListener('pageshow', function(e) {
+    if (e.persisted) refreshOnReturn();
+  });
 
   // 暴露给全局，供其他脚本调用刷新
   window.xfLoginRefresh = checkAuth;
