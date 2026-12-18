@@ -92,6 +92,7 @@
       // 桌面端：absolute 定位 + opacity/transform 动画
       function openDropdown() {
         dropdown.style.display = 'block';
+        dropdown.style.pointerEvents = 'auto';
         requestAnimationFrame(function() {
           dropdown.style.opacity = '1';
           dropdown.style.transform = 'translateY(0)';
@@ -101,6 +102,7 @@
       function closeDropdown() {
         dropdown.style.opacity = '0';
         dropdown.style.transform = 'translateY(-10px)';
+        dropdown.style.pointerEvents = 'none';
         setTimeout(function() { dropdown.style.display = 'none'; }, 200);
         isOpen = false;
       }

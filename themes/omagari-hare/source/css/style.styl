@@ -1065,6 +1065,7 @@ img
     right 0
     width 60%
     height calc(100vh - 60px)
+    overflow-y auto
     background rgba(56, 64, 87, 0.97)
     backdrop-filter blur(20px)
     -webkit-backdrop-filter blur(20px)
@@ -1126,6 +1127,7 @@ img
     color #384057 !important
 
 .ba-auth-user
+  position relative
   display flex
   align-items center
   gap 0.5rem
@@ -1222,12 +1224,18 @@ img
 
 .ba-nav-auth-mobile .ba-auth-user
   width 100%
+  flex-wrap wrap
   justify-content flex-start
   padding 0.75rem 1rem
   border-radius 8px
 
 .ba-nav-auth-mobile .ba-auth-dropdown
-  position static
+  position relative
+  top auto
+  right auto
+  z-index 2
+  flex 0 0 100%
+  width 100%
   opacity 1
   transform none
   pointer-events auto
