@@ -1244,6 +1244,10 @@ img
 
 .ba-nav-auth-mobile .ba-auth-chevron
   margin-left auto
+  // 移动端不使用 hover 旋转，改由 JS 控制
+  // 覆盖基础 .ba-auth-user:hover 规则
+  .ba-auth-user:hover &
+    transform none
 
 @media (max-width: 768px)
   .ba-nav-auth-desktop
