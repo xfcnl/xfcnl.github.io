@@ -8,10 +8,10 @@
   avatar: https://www.xhehm.com/assets/img/my.png
   desc: 人生是開發，不是預設
 
-- name: ccw_china的博客
-  url: https://ccwchina.pages.dev
-  avatar: https://ccwchina.pages.dev/image.png
-  desc: 爱编程的初中生，热爱生活，热爱编程
+#- name: ccw_china的博客
+#  url: https://ccwchina.pages.dev
+#  avatar: https://ccwchina.pages.dev/image.png
+#  desc: 爱编程的初中生，热爱生活，热爱编程
 
 - name: GitHub加速下载代理
   url: https://gh-proxy.com
@@ -39,6 +39,11 @@
   avatar: https://090909.top/assets/images/avatar.webp
   desc: 梁栋烨的博客网站。
 
+- name: CoteNite的咖啡屋
+  url: https://cotenite.github.io/blog/
+  avatar: https://cotenite.github.io/blog/header1.png
+  desc: 前排出售各类咖啡
+
 - name: 番茄主理人
   url: https://fqzlr.com
   avatar: https://q1.qlogo.cn/g?b=qq&nk=20447289&s=640
@@ -49,35 +54,35 @@
   avatar: https://i.stardots.io/784774835/StarDots-2026051117505284739.webp
   desc: 神人的博客
 
-- name: yukino
-  url: https://blog.ztyukino.com
-  avatar: https://tu.ztyukino.com/file/1778322126543_微信图片_2026-05-09_182135_917.jpg
-  desc: 一个现充的个人博客网站
+#- name: yukino
+#  url: https://blog.ztyukino.com
+#  avatar: https://tu.ztyukino.com/file/1778322126543_微信图片_2026-05-09_182135_917.jpg
+#  desc: 一个现充的个人博客网站
 
 - name: UpXuu's Blog
   url: https://upxuu.com
   avatar: https://upxuu.com/images/me.jpg
   desc: 逐光而上
 
-- name: NNNullptr/南
-  url: https://www.xnmoe.com
-  avatar: https://www.xnmoe.com/assets/images/pfp.png
-  desc: 古早风个人网站
+#- name: NNNullptr/南
+#  url: https://www.xnmoe.com
+#  avatar: https://www.xnmoe.com/assets/images/pfp.png
+#  desc: 古早风个人网站
 
-- name: 灵的梦境
-  url: https://lemonadorable.github.io
-  avatar: https://lemonadorable.github.io/favicon/favicon.gif
-  desc: 愿美梦成真
+#- name: 灵的梦境
+#  url: https://lemonadorable.github.io
+#  avatar: https://lemonadorable.github.io/favicon/favicon.gif
+#  desc: 愿美梦成真
 
 - name: TT清沫uk
   url: https://ttquk.github.io
   avatar: https://ts1.tc.mm.bing.net/th/id/OIP-C.6WsD9caLSNQFhJOi77soRAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3
   desc: TT清沫ukの博客
 
-- name: gc的小站
-  url: https://gcweb.cc
-  avatar: https://gcweb.cc/static/img/pig.jpg
-  desc: 综合性个人网站,希望对你有帮助
+#- name: gc的小站
+#  url: https://gcweb.cc
+#  avatar: https://gcweb.cc/static/img/pig.jpg
+#  desc: 综合性个人网站,希望对你有帮助
 
 - name: Seeridia's Home
   url: https://blog.seeridia.top
@@ -94,10 +99,10 @@
   avatar: https://lcrworld.xyz/default-avatar.jpeg
   desc: 分享技术、生活与思考
 
-- name: 无大人生
-  url: https://blog.wudarensheng.top
-  avatar: https://q2.qlogo.cn/headimg_dl?dst_uin=3574552394&spec=0
-  desc: 远赴人间惊鸿宴，一睹人间盛世颜。
+#- name: 无大人生
+#  url: https://blog.wudarensheng.top
+#  avatar: https://q2.qlogo.cn/headimg_dl?dst_uin=3574552394&spec=0
+#  desc: 远赴人间惊鸿宴，一睹人间盛世颜。
 
 - name: 星宇安全实验室
   url: https://bk.zhaozhiqiang.pw
@@ -114,10 +119,10 @@
   avatar: https://avatars.githubusercontent.com/u/148552102?v=4
   desc: 前端小菜鸡，后端半吊子
 
-- name: CyanTea的小站
-  url: https://www.allons-y.uk
-  avatar: https://peg195-image.pages.dev/peg195.png
-  desc: 不定时写点什么（？
+#- name: CyanTea的小站
+#  url: https://www.allons-y.uk
+#  avatar: https://peg195-image.pages.dev/peg195.png
+#  desc: 不定时写点什么（？
 
 - name: 冷汐的杂货铺
   url: https://lengxiqwq.com
