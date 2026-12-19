@@ -805,6 +805,7 @@ img
   margin-top 2rem
   padding-top 1rem
   border-top 1px solid var(--ba-glass-border)
+  flex-wrap wrap
 
 .ba-share-label
   font-size 0.85rem
@@ -825,6 +826,79 @@ img
     background var(--ba-primary)
     color #384057
     transform scale(1.1)
+
+.ba-support-inline
+  position relative
+  display inline-flex
+  align-items center
+  gap 0.5rem
+  padding 0.5rem 1rem
+  background var(--ba-glass-bg)
+  border 1px solid var(--ba-glass-border)
+  border-radius 24px
+  color var(--ba-text-secondary) !important
+  font-size 0.85rem
+  cursor pointer
+  transition all 0.3s ease
+  user-select none
+  white-space nowrap
+  &:hover, &:focus
+    background var(--ba-primary)
+    color #384057 !important
+    border-color var(--ba-primary)
+    transform scale(1.02)
+
+  i
+    font-size 0.9rem
+
+.ba-support-qr-inline
+  position absolute
+  bottom calc(100% + 10px)
+  left 50%
+  transform translateX(-50%)
+  width 200px
+  padding 1rem
+  background var(--ba-glass-bg)
+  border 1px solid var(--ba-glass-border)
+  border-radius 12px
+  text-align center
+  opacity 0
+  visibility hidden
+  pointer-events none
+  transition all 0.3s ease
+  z-index 20
+  box-shadow 0 8px 24px rgba(0,0,0,0.3)
+
+  img
+    width 160px
+    height auto
+    border-radius 8px
+    margin-bottom 0.5rem
+
+  p
+    font-size 0.8rem
+    color var(--ba-text-secondary)
+    margin 0
+
+.ba-support-inline:hover .ba-support-qr-inline,
+.ba-support-inline:focus .ba-support-qr-inline,
+.ba-support-qr-inline:hover
+  opacity 1
+  visibility visible
+  pointer-events auto
+  transform translateX(-50%) translateY(4px)
+
+@media (max-width: 768px)
+  .ba-support-qr-inline
+    width 180px
+    img
+      width 140px
+      height auto
+
+  .ba-support-inline:hover .ba-support-qr-inline,
+  .ba-support-inline:focus .ba-support-qr-inline,
+  .ba-support-qr-inline:hover
+    transform translateX(-50%) translateY(4px)
 
 .ba-post-copyright
   margin-top 2rem

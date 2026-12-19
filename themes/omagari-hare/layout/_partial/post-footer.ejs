@@ -5,6 +5,15 @@
     <a href="https://sns.qzone.qq.com/cgi-bin/qzshare/sns_qzshare_onekey?url=<%= encodeURIComponent(config.url + url_for(page.path)) %>&title=<%= encodeURIComponent(page.title) %>" target="_blank" rel="noopener" class="ba-share-btn" title="分享到QQ空间"><i class="fas fa-star"></i></a>
     <a href="https://twitter.com/intent/tweet?url=<%= encodeURIComponent(config.url + url_for(page.path)) %>&text=<%= encodeURIComponent(page.title) %>" target="_blank" rel="noopener" class="ba-share-btn" title="分享到X"><i class="fab fa-x-twitter"></i></a>
     <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(config.url + url_for(page.path)) %>" target="_blank" rel="noopener" class="ba-share-btn" title="分享到Facebook"><i class="fab fa-facebook-f"></i></a>
+
+    <div class="ba-support-inline" tabindex="0" role="button" aria-label="支持作者">
+      <i class="fas fa-heart"></i>
+      <span>支持我</span>
+      <div class="ba-support-qr-inline">
+        <img src="/image/alipay-qr.jpg" alt="支付宝收款码" loading="lazy">
+        <p>扫码支持一下呗～</p>
+      </div>
+    </div>
   </div>
 
   <div class="ba-post-copyright">
