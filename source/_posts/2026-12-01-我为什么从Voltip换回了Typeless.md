@@ -3,7 +3,7 @@ layout: post
 title: "我为什么从Voltip换回了Typeless"
 date: "2026-12-01"
 categories: [tech]
-tags: [输入法]
+tags: [输入法, 分享]
 ---
 我记得之前写过一篇文章，讲为什么把我手机上的语音输入法换成了 Vlotip。最主要是因为我之前一直在用 Typeless，经常遇到闪退，导致我写了很长的文章全没了。
 

@@ -3,7 +3,7 @@ layout: post
 title: "vercl升级？在vercel沙箱中运行docker容器"
 date: 2026-06-06
 categories: [tech]
-tags: [vercel, web, blog, deploy, 分享]
+tags: [Vercel, Docker, 部署, blog]
 ---
 
 Vercel 新增的在沙箱中运行 Docker 容器的功能，对个人开发者来说，将带来不小的便利，也意味着开发模式可能向更智能、更自动化演进。
